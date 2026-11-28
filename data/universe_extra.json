@@ -146,8 +146,7 @@
     "8002",
     "8053",
     "6526",
-    "4816",
-    "9449"
+    "4816"
   ],
   "KR": [
     "009540",
@@ -544,7 +543,6 @@
     "6526": "Socionext Inc.",
     "4816": "Toei Animation Co., Ltd.",
     "ANET": "Arista Networks, Inc.",
-    "9449": "GMO Internet Group, Inc.",
     "KLAC": "KLA Corporation"
   },
   "sec_ciks": {
