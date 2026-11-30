@@ -6061,6 +6061,16 @@ def sec_fetch_submissions(cik: str) -> dict:
     return r.json()
 
 
+def _sec_frame_rank(frame: str | None) -> int:
+    """Prefer true annual CY#### frames over quarterly CY####Qn tagged as FY."""
+    fr = frame or ""
+    if fr.startswith("CY") and "Q" not in fr:
+        return 2
+    if not fr:
+        return 1
+    return 0
+
+
 def sec_annual_points(fact: dict | None, unit: str = "USD") -> list[dict]:
     """Deduped 10-K FY points, newest end date first."""
     if not fact:
@@ -6078,7 +6088,13 @@ def sec_annual_points(fact: dict | None, unit: str = "USD") -> list[dict]:
         if not end:
             continue
         prev = by_end.get(end)
-        if prev is None or (e.get("filed") or "") >= (prev.get("filed") or ""):
+        if prev is None:
+            by_end[end] = e
+            continue
+        rank_new, rank_old = _sec_frame_rank(e.get("frame")), _sec_frame_rank(prev.get("frame"))
+        if rank_new > rank_old or (
+            rank_new == rank_old and (e.get("filed") or "") >= (prev.get("filed") or "")
+        ):
             by_end[end] = e
     return sorted(by_end.values(), key=lambda x: x["end"], reverse=True)
 
@@ -6097,6 +6113,45 @@ def sec_pick_fact(gaap: dict, keys: list[str]) -> dict | None:
         if points and points[0]["end"] > best_end:
             best, best_end = fact, points[0]["end"]
     return best
+
+
+def sec_derive_operating_income(
+    gaap: dict, rev_points: list[dict]
+) -> list[dict]:
+    """When OperatingIncomeLoss is missing/stale, approximate OP as
+    Revenue − CostOfRevenue − R&D − SG&A for each revenue fiscal year."""
+    if not rev_points:
+        return []
+
+    def by_end(keys: list[str]) -> dict[str, float]:
+        fact = sec_pick_fact(gaap, keys)
+        out: dict[str, float] = {}
+        for p in sec_annual_points(fact):
+            val = p.get("val")
+            end = p.get("end")
+            if end and isinstance(val, (int, float)):
+                out[end] = float(val)
+        return out
+
+    cogs = by_end(["CostOfRevenue", "CostOfGoodsAndServicesSold"])
+    rd = by_end(["ResearchAndDevelopmentExpense"])
+    sga = by_end(["SellingGeneralAndAdministrativeExpense"])
+    derived: list[dict] = []
+    for p in rev_points:
+        end = p.get("end")
+        rev = p.get("val")
+        if not end or not isinstance(rev, (int, float)):
+            continue
+        if end not in cogs or end not in rd or end not in sga:
+            continue
+        derived.append(
+            {
+                "end": end,
+                "val": float(rev) - cogs[end] - rd[end] - sga[end],
+                "derived": True,
+            }
+        )
+    return derived
 
 
 def build_analysis_from_sec(facts: dict, submissions: dict, ticker: str) -> dict:
@@ -6119,8 +6174,25 @@ def build_analysis_from_sec(facts: dict, submissions: dict, ticker: str) -> dict
         ]
     )
     op_s = series(["OperatingIncomeLoss"])
+    # KLAC (and some peers) stopped tagging OperatingIncomeLoss — don't pair a
+    # decade-old OP with current revenue (that produced ~1% bogus margins).
+    if rev_s and (not op_s or op_s[0]["end"] < rev_s[0]["end"]):
+        derived_op = sec_derive_operating_income(gaap, rev_s)
+        if derived_op:
+            op_s = derived_op
     ni_s = series(["NetIncomeLoss"])
     gp_s = series(["GrossProfit"])
+    # GrossProfit can also go stale; derive from rev − COGS when needed.
+    if rev_s and (not gp_s or gp_s[0]["end"] < rev_s[0]["end"]):
+        cogs_s = series(["CostOfRevenue", "CostOfGoodsAndServicesSold"])
+        cogs_by = {p["end"]: p.get("val") for p in cogs_s}
+        derived_gp = []
+        for p in rev_s:
+            end, rev = p.get("end"), p.get("val")
+            if end in cogs_by and isinstance(rev, (int, float)) and isinstance(cogs_by[end], (int, float)):
+                derived_gp.append({"end": end, "val": float(rev) - float(cogs_by[end]), "derived": True})
+        if derived_gp:
+            gp_s = derived_gp
     assets_s = series(["Assets"])
     equity_s = series(["StockholdersEquity"])
     cash_s = series(["CashAndCashEquivalentsAtCarryingValue"])
@@ -6143,26 +6215,34 @@ def build_analysis_from_sec(facts: dict, submissions: dict, ticker: str) -> dict
             return points[i].get("end")
         return None
 
+    def val_on(points: list[dict], end: str | None) -> float | None:
+        if not end:
+            return None
+        for p in points:
+            if p.get("end") == end:
+                return p.get("val")
+        return None
+
     current_end = end_at(rev_s, 0) or end_at(ni_s, 0)
     prior_end = end_at(rev_s, 1) or end_at(ni_s, 1)
     if not current_end:
         raise SystemExit("No annual revenue/income in SEC facts")
 
-    sales = {"cur": at(rev_s, 0), "prior": at(rev_s, 1)}
-    op = {"cur": at(op_s, 0), "prior": at(op_s, 1)}
-    profit = {"cur": at(ni_s, 0), "prior": at(ni_s, 1)}
-    gross = {"cur": at(gp_s, 0), "prior": at(gp_s, 1)}
-    assets = {"cur": at(assets_s, 0), "prior": at(assets_s, 1)}
-    equity = {"cur": at(equity_s, 0), "prior": at(equity_s, 1)}
-    cash = {"cur": at(cash_s, 0), "prior": at(cash_s, 1)}
-    ca = {"cur": at(ca_s, 0), "prior": at(ca_s, 1)}
-    cl = {"cur": at(cl_s, 0), "prior": at(cl_s, 1)}
-    liab = {"cur": at(liab_s, 0), "prior": at(liab_s, 1)}
-    ocf = {"cur": at(ocf_s, 0), "prior": at(ocf_s, 1)}
-    icf = {"cur": at(icf_s, 0), "prior": at(icf_s, 1)}
-    fcf = {"cur": at(fcf_s, 0), "prior": at(fcf_s, 1)}
-    tax = {"cur": at(tax_s, 0), "prior": at(tax_s, 1)}
-    eps = {"cur": at(eps_s, 0), "prior": at(eps_s, 1)}
+    sales = {"cur": val_on(rev_s, current_end), "prior": val_on(rev_s, prior_end)}
+    op = {"cur": val_on(op_s, current_end), "prior": val_on(op_s, prior_end)}
+    profit = {"cur": val_on(ni_s, current_end), "prior": val_on(ni_s, prior_end)}
+    gross = {"cur": val_on(gp_s, current_end), "prior": val_on(gp_s, prior_end)}
+    assets = {"cur": val_on(assets_s, current_end), "prior": val_on(assets_s, prior_end)}
+    equity = {"cur": val_on(equity_s, current_end), "prior": val_on(equity_s, prior_end)}
+    cash = {"cur": val_on(cash_s, current_end), "prior": val_on(cash_s, prior_end)}
+    ca = {"cur": val_on(ca_s, current_end), "prior": val_on(ca_s, prior_end)}
+    cl = {"cur": val_on(cl_s, current_end), "prior": val_on(cl_s, prior_end)}
+    liab = {"cur": val_on(liab_s, current_end), "prior": val_on(liab_s, prior_end)}
+    ocf = {"cur": val_on(ocf_s, current_end), "prior": val_on(ocf_s, prior_end)}
+    icf = {"cur": val_on(icf_s, current_end), "prior": val_on(icf_s, prior_end)}
+    fcf = {"cur": val_on(fcf_s, current_end), "prior": val_on(fcf_s, prior_end)}
+    tax = {"cur": val_on(tax_s, current_end), "prior": val_on(tax_s, prior_end)}
+    eps = {"cur": val_on(eps_s, current_end), "prior": val_on(eps_s, prior_end)}
 
     def cost_of_sales(side: str) -> float | None:
         s, g = sales[side], gross[side]

@@ -15,7 +15,7 @@
     "has_notes": false,
     "adjusted_op": null,
     "reported_op": null,
-    "op_margin": 0.01274084508120932,
+    "op_margin": 0.4168629187164512,
     "equity_ratio": 0.3537201693337088,
     "price_label": "USD 140.86",
     "trailing_pe": null,
@@ -59,6 +59,17 @@
             9812247000,
             12156162000,
             13579476000
+          ]
+        },
+        {
+          "id": "operating_profit",
+          "label": "Operating profit",
+          "values": [
+            3654181000.0,
+            3994696000.0,
+            3635684000.0,
+            5014227000.0,
+            5660780000.0
           ]
         },
         {
@@ -108,7 +119,7 @@
       ]
     },
     "href": "companies/KLAC.html",
-    "updated": "2026-11-28",
+    "updated": "2026-11-30",
     "added_at": "2026-11-28T23:00:28+00:00"
   },
   {
