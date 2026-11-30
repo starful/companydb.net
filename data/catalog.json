@@ -1,5 +1,251 @@
 [
   {
+    "ticker": "KLAC",
+    "company_en": "KLA Corporation",
+    "market": "US",
+    "currency": "USD",
+    "verdict": "Constructive",
+    "headline": "Sales and operating profit both moved in a healthier direction.",
+    "action": "Worth tracking",
+    "takeaway_what": "Sales and operating profit both moved in a healthier direction.",
+    "period_end": "2026-06-30",
+    "filing_date": "2026-08-06",
+    "doc_id": "0000319201-26-000027",
+    "impairment_total": null,
+    "has_notes": false,
+    "adjusted_op": null,
+    "reported_op": null,
+    "op_margin": 0.4168629187164512,
+    "equity_ratio": 0.3537201693337088,
+    "price_label": "USD 140.86",
+    "trailing_pe": null,
+    "ir_en_url": null,
+    "contacts": {
+      "phone": "4088753000",
+      "email": null,
+      "as_of": "2026-08-06",
+      "source": "SEC EDGAR submissions"
+    },
+    "trends": {
+      "years": [
+        {
+          "id": "2022-06-30",
+          "short": "FY2022"
+        },
+        {
+          "id": "2023-06-30",
+          "short": "FY2023"
+        },
+        {
+          "id": "2024-06-30",
+          "short": "FY2024"
+        },
+        {
+          "id": "2025-06-30",
+          "short": "FY2025"
+        },
+        {
+          "id": "2026-06-30",
+          "short": "FY2026"
+        }
+      ],
+      "series": [
+        {
+          "id": "revenue",
+          "label": "Revenue",
+          "values": [
+            9211883000,
+            10496056000,
+            9812247000,
+            12156162000,
+            13579476000
+          ]
+        },
+        {
+          "id": "operating_profit",
+          "label": "Operating profit",
+          "values": [
+            3654181000.0,
+            3994696000.0,
+            3635684000.0,
+            5014227000.0,
+            5660780000.0
+          ]
+        },
+        {
+          "id": "profit_owners",
+          "label": "Net income",
+          "values": [
+            3321807000,
+            3387277000,
+            2761896000,
+            4061643000,
+            4830771000
+          ]
+        },
+        {
+          "id": "total_assets",
+          "label": "Total assets",
+          "values": [
+            12597088000,
+            14072357000,
+            15433566000,
+            16067926000,
+            17951535000
+          ]
+        },
+        {
+          "id": "cash",
+          "label": "Cash & equivalents",
+          "values": [
+            1584908000,
+            1927865000,
+            1977129000,
+            2078908000,
+            1649842000
+          ]
+        },
+        {
+          "id": "equity_owners",
+          "label": "Stockholders’ equity",
+          "values": [
+            1401351000,
+            2919753000,
+            3368328000,
+            4692453000,
+            6349820000
+          ]
+        }
+      ]
+    },
+    "href": "companies/KLAC.html",
+    "updated": "2026-11-30",
+    "added_at": "2026-11-28T23:00:28+00:00"
+  },
+  {
+    "ticker": "ANET",
+    "company_en": "Arista Networks, Inc.",
+    "market": "US",
+    "currency": "USD",
+    "verdict": "Constructive",
+    "headline": "Sales and operating profit both moved in a healthier direction.",
+    "action": "Worth tracking",
+    "takeaway_what": "Sales and operating profit both moved in a healthier direction.",
+    "period_end": "2025-12-31",
+    "filing_date": "2026-02-17",
+    "doc_id": "0001596532-26-000013",
+    "impairment_total": null,
+    "has_notes": false,
+    "adjusted_op": null,
+    "reported_op": null,
+    "op_margin": 0.42818437211987964,
+    "equity_ratio": 0.6360612074905134,
+    "price_label": "USD 174.73",
+    "trailing_pe": null,
+    "ir_en_url": null,
+    "contacts": {
+      "phone": "408-547-5500",
+      "email": null,
+      "as_of": "2026-02-17",
+      "source": "SEC EDGAR submissions"
+    },
+    "trends": {
+      "years": [
+        {
+          "id": "2021-12-31",
+          "short": "FY2021"
+        },
+        {
+          "id": "2022-12-31",
+          "short": "FY2022"
+        },
+        {
+          "id": "2023-12-31",
+          "short": "FY2023"
+        },
+        {
+          "id": "2024-12-31",
+          "short": "FY2024"
+        },
+        {
+          "id": "2025-12-31",
+          "short": "FY2025"
+        }
+      ],
+      "series": [
+        {
+          "id": "revenue",
+          "label": "Revenue",
+          "values": [
+            2948037000,
+            4381310000,
+            5860200000,
+            7003100000,
+            9005700000
+          ]
+        },
+        {
+          "id": "operating_profit",
+          "label": "Operating profit",
+          "values": [
+            924739000,
+            1527106000,
+            2257300000,
+            2944600000,
+            3856100000
+          ]
+        },
+        {
+          "id": "profit_owners",
+          "label": "Net income",
+          "values": [
+            840854000,
+            1352446000,
+            2087300000,
+            2852100000,
+            3511400000
+          ]
+        },
+        {
+          "id": "total_assets",
+          "label": "Total assets",
+          "values": [
+            5734429000,
+            6775410000,
+            9956635000,
+            14043900000,
+            19448600000
+          ]
+        },
+        {
+          "id": "cash",
+          "label": "Cash & equivalents",
+          "values": [
+            620813000,
+            671707000,
+            1938606000,
+            2762400000,
+            1963900000
+          ]
+        },
+        {
+          "id": "equity_owners",
+          "label": "Stockholders’ equity",
+          "values": [
+            3978600000,
+            4885800000,
+            7219000000,
+            9994800000,
+            12370500000
+          ]
+        }
+      ]
+    },
+    "href": "companies/ANET.html",
+    "updated": "2026-11-28",
+    "added_at": "2026-11-28T23:00:26+00:00"
+  },
+  {
     "ticker": "6526",
     "company_en": "Socionext Inc.",
     "market": "JP",
