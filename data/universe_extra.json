@@ -146,7 +146,11 @@
     "8002",
     "8053",
     "6526",
-    "4816"
+    "4816",
+    "8015",
+    "7004",
+    "6988",
+    "2371"
   ],
   "KR": [
     "009540",
@@ -271,7 +275,9 @@
     "GEV",
     "DELL",
     "ANET",
-    "KLAC"
+    "KLAC",
+    "DASH",
+    "SNOW"
   ],
   "names": {
     "4503": "Astellas Pharma Inc.",
@@ -543,7 +549,13 @@
     "6526": "Socionext Inc.",
     "4816": "Toei Animation Co., Ltd.",
     "ANET": "Arista Networks, Inc.",
-    "KLAC": "KLA Corporation"
+    "KLAC": "KLA Corporation",
+    "DASH": "DoorDash, Inc.",
+    "SNOW": "Snowflake Inc.",
+    "8015": "Toyota Tsusho Corporation",
+    "7004": "Hitachi Zosen Corporation",
+    "6988": "Nitto Denko Corporation",
+    "2371": "Kakaku.com, Inc."
   },
   "sec_ciks": {
     "COST": "0000909832",
@@ -614,7 +626,9 @@
     "GEV": "0001996810",
     "DELL": "0001571996",
     "ANET": "0001596532",
-    "KLAC": "0000319201"
+    "KLAC": "0000319201",
+    "DASH": "0001792789",
+    "SNOW": "0001640147"
   },
   "dart_codes": {
     "000810": "00139214",

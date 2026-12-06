@@ -1,5 +1,743 @@
 [
   {
+    "ticker": "2371",
+    "company_en": "Kakaku.com, Inc.",
+    "market": "JP",
+    "currency": "JPY",
+    "verdict": "Mixed",
+    "headline": "The numbers send mixed signals — dig into cash flow and leverage before drawing a conclusion.",
+    "action": "Dig deeper",
+    "takeaway_what": "The numbers send mixed signals — dig into cash flow and leverage before drawing a conclusion.",
+    "period_end": "2026-03-31",
+    "filing_date": "2026-06-17",
+    "doc_id": "S100YBGN",
+    "impairment_total": null,
+    "has_notes": false,
+    "adjusted_op": null,
+    "reported_op": null,
+    "op_margin": null,
+    "equity_ratio": 0.7027629088942957,
+    "price_label": "JPY 3,757",
+    "trailing_pe": 39.526564965807474,
+    "ir_en_url": null,
+    "contacts": {
+      "phone": null,
+      "email": null,
+      "as_of": "2026-06-17",
+      "source": "EDINET annual securities report"
+    },
+    "trends": {
+      "years": [
+        {
+          "id": "2022-03-31",
+          "short": "FY2022"
+        },
+        {
+          "id": "2023-03-31",
+          "short": "FY2023"
+        },
+        {
+          "id": "2024-03-31",
+          "short": "FY2024"
+        },
+        {
+          "id": "2025-03-31",
+          "short": "FY2025"
+        },
+        {
+          "id": "2026-03-31",
+          "short": "FY2026"
+        }
+      ],
+      "series": [
+        {
+          "id": "revenue",
+          "label": "Revenue",
+          "values": [
+            51723000000.0,
+            60820000000.0,
+            66928000000.0,
+            78435000000.0,
+            94127000000.0
+          ]
+        },
+        {
+          "id": "operating_profit",
+          "label": "Operating profit",
+          "values": [
+            null,
+            null,
+            null,
+            29293000000.0,
+            27243000000.0
+          ]
+        },
+        {
+          "id": "profit_owners",
+          "label": "Profit to owners",
+          "values": [
+            14294000000.0,
+            16152000000.0,
+            18095000000.0,
+            20032000000.0,
+            18803000000.0
+          ]
+        },
+        {
+          "id": "total_assets",
+          "label": "Total assets",
+          "values": [
+            70477000000.0,
+            78583000000.0,
+            83308000000.0,
+            93504000000.0,
+            92475000000.0
+          ]
+        },
+        {
+          "id": "cash",
+          "label": "Cash & equivalents",
+          "values": [
+            34298000000.0,
+            36453000000.0,
+            37702000000.0,
+            50859000000.0,
+            46468000000.0
+          ]
+        },
+        {
+          "id": "equity_owners",
+          "label": "Owners’ equity",
+          "values": [
+            47956000000.0,
+            47881000000.0,
+            51380000000.0,
+            61811000000.0,
+            64988000000.0
+          ]
+        }
+      ]
+    },
+    "href": "companies/2371.html",
+    "updated": "2026-12-06",
+    "added_at": "2026-12-06T00:03:54+00:00"
+  },
+  {
+    "ticker": "6988",
+    "company_en": "Nitto Denko Corporation",
+    "market": "JP",
+    "currency": "JPY",
+    "verdict": "Mixed",
+    "headline": "The numbers send mixed signals — dig into cash flow and leverage before drawing a conclusion.",
+    "action": "Dig deeper",
+    "takeaway_what": "The numbers send mixed signals — dig into cash flow and leverage before drawing a conclusion.",
+    "period_end": "2026-03-31",
+    "filing_date": "2026-06-17",
+    "doc_id": "S100YCAR",
+    "impairment_total": null,
+    "has_notes": false,
+    "adjusted_op": null,
+    "reported_op": null,
+    "op_margin": null,
+    "equity_ratio": 0.7962694129454547,
+    "price_label": "JPY 3,718",
+    "trailing_pe": 18.853955375253552,
+    "ir_en_url": null,
+    "contacts": {
+      "phone": null,
+      "email": null,
+      "as_of": "2026-06-17",
+      "source": "EDINET annual securities report"
+    },
+    "trends": {
+      "years": [
+        {
+          "id": "2022-03-31",
+          "short": "FY2022"
+        },
+        {
+          "id": "2023-03-31",
+          "short": "FY2023"
+        },
+        {
+          "id": "2024-03-31",
+          "short": "FY2024"
+        },
+        {
+          "id": "2025-03-31",
+          "short": "FY2025"
+        },
+        {
+          "id": "2026-03-31",
+          "short": "FY2026"
+        }
+      ],
+      "series": [
+        {
+          "id": "revenue",
+          "label": "Revenue",
+          "values": [
+            853448000000.0,
+            929036000000.0,
+            915139000000.0,
+            1013878000000.0,
+            1028171000000.0
+          ]
+        },
+        {
+          "id": "operating_profit",
+          "label": "Operating profit",
+          "values": [
+            null,
+            null,
+            null,
+            185667000000.0,
+            183615000000.0
+          ]
+        },
+        {
+          "id": "profit_owners",
+          "label": "Profit to owners",
+          "values": [
+            97132000000.0,
+            109173000000.0,
+            102679000000.0,
+            137237000000.0,
+            133498000000.0
+          ]
+        },
+        {
+          "id": "total_assets",
+          "label": "Total assets",
+          "values": [
+            1094469000000.0,
+            1153647000000.0,
+            1251087000000.0,
+            1321920000000.0,
+            1441757000000.0
+          ]
+        },
+        {
+          "id": "cash",
+          "label": "Cash & equivalents",
+          "values": [
+            362046000000.0,
+            329966000000.0,
+            342269000000.0,
+            363344000000.0,
+            359805000000.0
+          ]
+        },
+        {
+          "id": "equity_owners",
+          "label": "Owners’ equity",
+          "values": [
+            821192000000.0,
+            902211000000.0,
+            984020000000.0,
+            1044083000000.0,
+            1148027000000.0
+          ]
+        }
+      ]
+    },
+    "href": "companies/6988.html",
+    "updated": "2026-12-06",
+    "added_at": "2026-12-06T00:03:20+00:00"
+  },
+  {
+    "ticker": "7004",
+    "company_en": "Hitachi Zosen Corporation",
+    "market": "JP",
+    "currency": "JPY",
+    "verdict": "Constructive",
+    "headline": "Sales and operating profit both moved in a healthier direction.",
+    "action": "Worth tracking",
+    "takeaway_what": "Sales and operating profit both moved in a healthier direction.",
+    "period_end": "2026-03-31",
+    "filing_date": "2026-06-22",
+    "doc_id": "S100YGOR",
+    "impairment_total": null,
+    "has_notes": false,
+    "adjusted_op": null,
+    "reported_op": null,
+    "op_margin": 0.018895821903158912,
+    "equity_ratio": null,
+    "price_label": "JPY 974",
+    "trailing_pe": null,
+    "ir_en_url": null,
+    "contacts": {
+      "phone": null,
+      "email": null,
+      "as_of": "2026-06-22",
+      "source": "EDINET annual securities report"
+    },
+    "trends": {
+      "years": [
+        {
+          "id": "2022-03-31",
+          "short": "FY2022"
+        },
+        {
+          "id": "2023-03-31",
+          "short": "FY2023"
+        },
+        {
+          "id": "2024-03-31",
+          "short": "FY2024"
+        },
+        {
+          "id": "2025-03-31",
+          "short": "FY2025"
+        },
+        {
+          "id": "2026-03-31",
+          "short": "FY2026"
+        }
+      ],
+      "series": [
+        {
+          "id": "revenue",
+          "label": "Revenue",
+          "values": [
+            441797000000.0,
+            492692000000.0,
+            555844000000.0,
+            610523000000.0,
+            645222000000.0
+          ]
+        },
+        {
+          "id": "operating_profit",
+          "label": "Ordinary profit",
+          "values": [
+            11783000000.0,
+            17834000000.0,
+            25646000000.0,
+            24329000000.0,
+            13621000000.0
+          ]
+        },
+        {
+          "id": "profit_owners",
+          "label": "Profit to owners",
+          "values": [
+            null,
+            null,
+            null,
+            22103000000.0,
+            11137000000.0
+          ]
+        },
+        {
+          "id": "total_assets",
+          "label": "Total assets",
+          "values": [
+            461161000000.0,
+            479682000000.0,
+            533593000000.0,
+            609666000000.0,
+            718640000000.0
+          ]
+        },
+        {
+          "id": "cash",
+          "label": "Cash & equivalents",
+          "values": [
+            null,
+            null,
+            69774000000.0,
+            68707000000.0,
+            77304000000.0
+          ]
+        },
+        {
+          "id": "equity_owners",
+          "label": "Owners’ equity",
+          "values": [
+            132926000000.0,
+            141311000000.0,
+            168946000000.0,
+            197895000000.0,
+            203400000000.0
+          ]
+        }
+      ]
+    },
+    "href": "companies/7004.html",
+    "updated": "2026-12-06",
+    "added_at": "2026-12-06T00:02:40+00:00"
+  },
+  {
+    "ticker": "8015",
+    "company_en": "Toyota Tsusho Corporation",
+    "market": "JP",
+    "currency": "JPY",
+    "verdict": "Mixed",
+    "headline": "The numbers send mixed signals — dig into cash flow and leverage before drawing a conclusion.",
+    "action": "Dig deeper",
+    "takeaway_what": "The numbers send mixed signals — dig into cash flow and leverage before drawing a conclusion.",
+    "period_end": "2026-03-31",
+    "filing_date": "2026-06-18",
+    "doc_id": "S100YD8J",
+    "impairment_total": null,
+    "has_notes": false,
+    "adjusted_op": null,
+    "reported_op": null,
+    "op_margin": null,
+    "equity_ratio": 0.3704415012928121,
+    "price_label": "JPY 6,300",
+    "trailing_pe": 17.95127511041459,
+    "ir_en_url": null,
+    "contacts": {
+      "phone": null,
+      "email": null,
+      "as_of": "2026-06-18",
+      "source": "EDINET annual securities report"
+    },
+    "trends": {
+      "years": [
+        {
+          "id": "2022-03-31",
+          "short": "FY2022"
+        },
+        {
+          "id": "2023-03-31",
+          "short": "FY2023"
+        },
+        {
+          "id": "2024-03-31",
+          "short": "FY2024"
+        },
+        {
+          "id": "2025-03-31",
+          "short": "FY2025"
+        },
+        {
+          "id": "2026-03-31",
+          "short": "FY2026"
+        }
+      ],
+      "series": [
+        {
+          "id": "revenue",
+          "label": "Revenue",
+          "values": [
+            8028000000000.0,
+            9848560000000.0,
+            10188980000000.0,
+            10309550000000.0,
+            11561935000000.0
+          ]
+        },
+        {
+          "id": "operating_profit",
+          "label": "Operating profit",
+          "values": [
+            null,
+            null,
+            null,
+            497174000000.0,
+            545235000000.0
+          ]
+        },
+        {
+          "id": "profit_owners",
+          "label": "Profit to owners",
+          "values": [
+            222235000000.0,
+            284155000000.0,
+            331444000000.0,
+            362506000000.0,
+            370516000000.0
+          ]
+        },
+        {
+          "id": "total_assets",
+          "label": "Total assets",
+          "values": [
+            6143125000000.0,
+            6377064000000.0,
+            7059994000000.0,
+            7057462000000.0,
+            8523667000000.0
+          ]
+        },
+        {
+          "id": "cash",
+          "label": "Cash & equivalents",
+          "values": [
+            653013000000.0,
+            771613000000.0,
+            878705000000.0,
+            951884000000.0,
+            1403763000000.0
+          ]
+        },
+        {
+          "id": "equity_owners",
+          "label": "Owners’ equity",
+          "values": [
+            1735011000000.0,
+            1914327000000.0,
+            2467130000000.0,
+            2624267000000.0,
+            3157520000000.0
+          ]
+        }
+      ]
+    },
+    "href": "companies/8015.html",
+    "updated": "2026-12-06",
+    "added_at": "2026-12-06T00:02:09+00:00"
+  },
+  {
+    "ticker": "SNOW",
+    "company_en": "Snowflake Inc.",
+    "market": "US",
+    "currency": "USD",
+    "verdict": "Mixed",
+    "headline": "The numbers send mixed signals — dig into cash flow and leverage before drawing a conclusion.",
+    "action": "Dig deeper",
+    "takeaway_what": "The numbers send mixed signals — dig into cash flow and leverage before drawing a conclusion.",
+    "period_end": "2026-01-31",
+    "filing_date": "2026-03-20",
+    "doc_id": "0001640147-26-000008",
+    "impairment_total": null,
+    "has_notes": false,
+    "adjusted_op": null,
+    "reported_op": null,
+    "op_margin": -0.3064008423666712,
+    "equity_ratio": 0.21068744083626653,
+    "price_label": "USD 293.19",
+    "trailing_pe": null,
+    "ir_en_url": null,
+    "contacts": {
+      "phone": "844-766-9355",
+      "email": null,
+      "as_of": "2026-03-20",
+      "source": "SEC EDGAR submissions"
+    },
+    "trends": {
+      "years": [
+        {
+          "id": "2022-01-31",
+          "short": "FY2022"
+        },
+        {
+          "id": "2023-01-31",
+          "short": "FY2023"
+        },
+        {
+          "id": "2024-01-31",
+          "short": "FY2024"
+        },
+        {
+          "id": "2025-01-31",
+          "short": "FY2025"
+        },
+        {
+          "id": "2026-01-31",
+          "short": "FY2026"
+        }
+      ],
+      "series": [
+        {
+          "id": "revenue",
+          "label": "Revenue",
+          "values": [
+            1219327000,
+            2065659000,
+            2806489000,
+            3626396000,
+            4683946000
+          ]
+        },
+        {
+          "id": "operating_profit",
+          "label": "Operating profit",
+          "values": [
+            -715036000,
+            -842267000,
+            -1094773000,
+            -1456010000,
+            -1435165000
+          ]
+        },
+        {
+          "id": "profit_owners",
+          "label": "Net income",
+          "values": [
+            -679948000,
+            -796705000,
+            -836097000,
+            -1285640000,
+            -1331616000
+          ]
+        },
+        {
+          "id": "total_assets",
+          "label": "Total assets",
+          "values": [
+            6649698000,
+            7722322000,
+            8223383000,
+            9033938000,
+            9132495000
+          ]
+        },
+        {
+          "id": "cash",
+          "label": "Cash & equivalents",
+          "values": [
+            1085729000,
+            939902000,
+            1762749000,
+            2628798000,
+            2828163000
+          ]
+        },
+        {
+          "id": "equity_owners",
+          "label": "Stockholders’ equity",
+          "values": [
+            5049045000,
+            5456436000,
+            5180308000,
+            2999929000,
+            1924102000
+          ]
+        }
+      ]
+    },
+    "href": "companies/SNOW.html",
+    "updated": "2026-12-06",
+    "added_at": "2026-12-06T00:00:32+00:00"
+  },
+  {
+    "ticker": "DASH",
+    "company_en": "DoorDash, Inc.",
+    "market": "US",
+    "currency": "USD",
+    "verdict": "Constructive",
+    "headline": "Sales and operating profit both moved in a healthier direction.",
+    "action": "Worth tracking",
+    "takeaway_what": "Sales and operating profit both moved in a healthier direction.",
+    "period_end": "2025-12-31",
+    "filing_date": "2026-05-06",
+    "doc_id": "0001792789-26-000035",
+    "impairment_total": null,
+    "has_notes": false,
+    "adjusted_op": null,
+    "reported_op": null,
+    "op_margin": 0.05270831814536706,
+    "equity_ratio": 0.5103514929548807,
+    "price_label": "USD 171.39",
+    "trailing_pe": null,
+    "ir_en_url": null,
+    "contacts": {
+      "phone": "650-487-3970",
+      "email": null,
+      "as_of": "2026-05-06",
+      "source": "SEC EDGAR submissions"
+    },
+    "trends": {
+      "years": [
+        {
+          "id": "2021-12-31",
+          "short": "FY2021"
+        },
+        {
+          "id": "2022-12-31",
+          "short": "FY2022"
+        },
+        {
+          "id": "2023-12-31",
+          "short": "FY2023"
+        },
+        {
+          "id": "2024-12-31",
+          "short": "FY2024"
+        },
+        {
+          "id": "2025-12-31",
+          "short": "FY2025"
+        }
+      ],
+      "series": [
+        {
+          "id": "revenue",
+          "label": "Revenue",
+          "values": [
+            4888000000,
+            6583000000,
+            8635000000,
+            10722000000,
+            13717000000
+          ]
+        },
+        {
+          "id": "operating_profit",
+          "label": "Operating profit",
+          "values": [
+            -452000000,
+            -1124000000,
+            -579000000,
+            -38000000,
+            723000000
+          ]
+        },
+        {
+          "id": "profit_owners",
+          "label": "Net income",
+          "values": [
+            -468000000,
+            -1365000000,
+            -558000000,
+            123000000,
+            935000000
+          ]
+        },
+        {
+          "id": "total_assets",
+          "label": "Total assets",
+          "values": [
+            6809000000,
+            9789000000,
+            10839000000,
+            12845000000,
+            19659000000
+          ]
+        },
+        {
+          "id": "cash",
+          "label": "Cash & equivalents",
+          "values": [
+            2504000000,
+            1977000000,
+            2656000000,
+            4019000000,
+            4378000000
+          ]
+        },
+        {
+          "id": "equity_owners",
+          "label": "Stockholders’ equity",
+          "values": [
+            4667000000,
+            6754000000,
+            6806000000,
+            7803000000,
+            10033000000
+          ]
+        }
+      ]
+    },
+    "href": "companies/DASH.html",
+    "updated": "2026-12-06",
+    "added_at": "2026-12-06T00:00:11+00:00"
+  },
+  {
     "ticker": "KLAC",
     "company_en": "KLA Corporation",
     "market": "US",
