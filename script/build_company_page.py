@@ -4342,6 +4342,38 @@ def upsert_catalog(analysis: dict) -> list[dict]:
         return list(catalog)
 
 
+def row_mini_chart_svg(trends: dict, *, max_points: int = 6) -> str:
+    """Tiny inline revenue sparkline for an index row thumbnail.
+
+    Rendered as inline SVG (same approach as the detail-page sparkline) rather
+    than a saved image file, so no ticker/company-name-derived filename is
+    ever written to disk or handed to git.
+    """
+    series_by_id = {s.get("id"): s for s in (trends.get("series") or [])}
+    row = series_by_id.get("revenue") or series_by_id.get("operating_profit")
+    if not row:
+        return ""
+    vals = (row.get("values") or [])[-max_points:]
+    indexed = [(i, v) for i, v in enumerate(vals) if v is not None]
+    if len(indexed) < 2:
+        return ""
+    nums = [v for _, v in indexed]
+    lo, hi = min(nums), max(nums)
+    span = (hi - lo) or 1.0
+    w, h, pad = 56, 20, 2
+    pts = [
+        f"{pad + (w - 2 * pad) * (i / max(len(vals) - 1, 1)):.1f},"
+        f"{h - pad - (h - 2 * pad) * ((v - lo) / span):.1f}"
+        for i, v in indexed
+    ]
+    color = "#b91c1c" if indexed[-1][1] < 0 else "#6a9ec4"
+    return (
+        f'<svg class="co-mini-chart" viewBox="0 0 {w} {h}" width="{w}" height="{h}" '
+        f'aria-hidden="true"><polyline fill="none" stroke="{color}" '
+        f'stroke-width="1.6" points="{" ".join(pts)}"/></svg>'
+    )
+
+
 def render_index(catalog: list[dict]) -> str:
     def company_rows() -> str:
         if not catalog:
@@ -4386,6 +4418,7 @@ def render_index(catalog: list[dict]) -> str:
                 css_class="co-logo-sm",
                 alt=c.get("company_en") or "",
             )
+            mini_chart = row_mini_chart_svg(c.get("trends") or {})
             parts.append(
                 f'<a class="co-row market-{market_cls} stripe-{stripe}" href="{href}" data-q="{hay}"'
                 f' data-added="{added}">'
@@ -4402,6 +4435,7 @@ def render_index(catalog: list[dict]) -> str:
                 f"{added_bit}"
                 f"</span>"
                 f'<span class="co-meta">'
+                f"{mini_chart}"
                 f'<span class="badge {htmlmod.escape(v)}">{htmlmod.escape(c.get("verdict") or "Mixed")}</span>'
                 f'<span class="co-period">{period}</span>'
                 f"{added_meta}"
@@ -4877,6 +4911,10 @@ def render_index(catalog: list[dict]) -> str:
       text-align: right;
       flex-shrink: 0;
       width: 7.25rem;
+    }}
+    .co-mini-chart {{
+      display: block;
+      margin-bottom: 0.15rem;
     }}
     .co-period {{
       font-size: 0.72rem;
