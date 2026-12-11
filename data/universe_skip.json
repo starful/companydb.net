@@ -32,6 +32,11 @@
       "reason": "No annual revenue/income in SEC facts",
       "at": "2026-12-11 20:34",
       "name": "Arm Holdings plc"
+    },
+    "ASML": {
+      "reason": "No annual revenue/income in SEC facts",
+      "at": "2026-12-11 20:41",
+      "name": "ASML Holding N.V."
     }
   }
 }

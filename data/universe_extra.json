@@ -277,8 +277,7 @@
     "ANET",
     "KLAC",
     "DASH",
-    "SNOW",
-    "ASML"
+    "SNOW"
   ],
   "names": {
     "4503": "Astellas Pharma Inc.",
@@ -556,7 +555,6 @@
     "7004": "Hitachi Zosen Corporation",
     "6988": "Nitto Denko Corporation",
     "2371": "Kakaku.com, Inc.",
-    "ASML": "ASML Holding N.V.",
     "6201": "Toyota Industries Corporation"
   },
   "sec_ciks": {
@@ -629,8 +627,7 @@
     "ANET": "0001596532",
     "KLAC": "0000319201",
     "DASH": "0001792789",
-    "SNOW": "0001640147",
-    "ASML": "0000937966"
+    "SNOW": "0001640147"
   },
   "dart_codes": {
     "000810": "00139214",
