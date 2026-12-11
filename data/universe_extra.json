@@ -150,7 +150,8 @@
     "8015",
     "7004",
     "6988",
-    "2371"
+    "2371",
+    "6201"
   ],
   "KR": [
     "009540",
@@ -276,7 +277,8 @@
     "ANET",
     "KLAC",
     "DASH",
-    "SNOW"
+    "SNOW",
+    "ASML"
   ],
   "names": {
     "4503": "Astellas Pharma Inc.",
@@ -553,7 +555,9 @@
     "8015": "Toyota Tsusho Corporation",
     "7004": "Hitachi Zosen Corporation",
     "6988": "Nitto Denko Corporation",
-    "2371": "Kakaku.com, Inc."
+    "2371": "Kakaku.com, Inc.",
+    "ASML": "ASML Holding N.V.",
+    "6201": "Toyota Industries Corporation"
   },
   "sec_ciks": {
     "COST": "0000909832",
@@ -625,7 +629,8 @@
     "ANET": "0001596532",
     "KLAC": "0000319201",
     "DASH": "0001792789",
-    "SNOW": "0001640147"
+    "SNOW": "0001640147",
+    "ASML": "0000937966"
   },
   "dart_codes": {
     "000810": "00139214",
