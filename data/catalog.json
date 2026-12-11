@@ -1,5 +1,128 @@
 [
   {
+    "ticker": "XYZ",
+    "company_en": "Block, Inc.",
+    "market": "US",
+    "currency": "USD",
+    "verdict": "Constructive",
+    "headline": "Sales and operating profit both moved in a healthier direction.",
+    "action": "Worth tracking",
+    "takeaway_what": "Sales and operating profit both moved in a healthier direction.",
+    "period_end": "2025-12-31",
+    "filing_date": "2026-02-26",
+    "doc_id": "0001628280-26-012254",
+    "impairment_total": null,
+    "has_notes": false,
+    "adjusted_op": null,
+    "reported_op": null,
+    "op_margin": 0.07061372177191873,
+    "equity_ratio": 0.5614245623508355,
+    "price_label": "USD 73.70",
+    "trailing_pe": null,
+    "ir_en_url": null,
+    "contacts": {
+      "phone": "415-375-3176",
+      "email": null,
+      "as_of": "2026-02-26",
+      "source": "SEC EDGAR submissions"
+    },
+    "trends": {
+      "years": [
+        {
+          "id": "2021-12-31",
+          "short": "FY2021"
+        },
+        {
+          "id": "2022-12-31",
+          "short": "FY2022"
+        },
+        {
+          "id": "2023-12-31",
+          "short": "FY2023"
+        },
+        {
+          "id": "2024-12-31",
+          "short": "FY2024"
+        },
+        {
+          "id": "2025-12-31",
+          "short": "FY2025"
+        }
+      ],
+      "series": [
+        {
+          "id": "revenue",
+          "label": "Revenue",
+          "values": [
+            17661203000,
+            17531587000,
+            21915623000,
+            24121053000,
+            24193683000
+          ]
+        },
+        {
+          "id": "operating_profit",
+          "label": "Operating profit",
+          "values": [
+            161112000,
+            -624532000,
+            -278839000,
+            892327000,
+            1708406000
+          ]
+        },
+        {
+          "id": "profit_owners",
+          "label": "Net income",
+          "values": [
+            166284000,
+            -540747000,
+            9772000,
+            2897047000,
+            1305636000
+          ]
+        },
+        {
+          "id": "total_assets",
+          "label": "Total assets",
+          "values": [
+            13925764000,
+            31364340000,
+            34069893000,
+            36777595000,
+            39549887000
+          ]
+        },
+        {
+          "id": "cash",
+          "label": "Cash & equivalents",
+          "values": [
+            4443669000,
+            4544202000,
+            4996465000,
+            8075247000,
+            6564092000
+          ]
+        },
+        {
+          "id": "equity_owners",
+          "label": "Stockholders’ equity",
+          "values": [
+            3272855000,
+            17222879000,
+            18695256000,
+            21267932000,
+            22204278000
+          ]
+        }
+      ]
+    },
+    "href": "companies/XYZ.html",
+    "updated": "2026-12-11",
+    "added_at": "2026-12-11T11:54:03+00:00"
+  },
+  {
     "ticker": "RBLX",
     "company_en": "Roblox Corporation",
     "market": "US",
