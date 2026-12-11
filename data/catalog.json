@@ -1,5 +1,128 @@
 [
   {
+    "ticker": "RBLX",
+    "company_en": "Roblox Corporation",
+    "market": "US",
+    "currency": "USD",
+    "verdict": "Mixed",
+    "headline": "The numbers send mixed signals — dig into cash flow and leverage before drawing a conclusion.",
+    "action": "Dig deeper",
+    "takeaway_what": "The numbers send mixed signals — dig into cash flow and leverage before drawing a conclusion.",
+    "period_end": "2025-12-31",
+    "filing_date": "2026-02-11",
+    "doc_id": "0001315098-26-000024",
+    "impairment_total": null,
+    "has_notes": false,
+    "adjusted_op": null,
+    "reported_op": null,
+    "op_margin": -0.25198428561526093,
+    "equity_ratio": 0.041276460121136935,
+    "price_label": "USD 69.66",
+    "trailing_pe": null,
+    "ir_en_url": null,
+    "contacts": {
+      "phone": "(888) 858-2569",
+      "email": null,
+      "as_of": "2026-02-11",
+      "source": "SEC EDGAR submissions"
+    },
+    "trends": {
+      "years": [
+        {
+          "id": "2021-12-31",
+          "short": "FY2021"
+        },
+        {
+          "id": "2022-12-31",
+          "short": "FY2022"
+        },
+        {
+          "id": "2023-12-31",
+          "short": "FY2023"
+        },
+        {
+          "id": "2024-12-31",
+          "short": "FY2024"
+        },
+        {
+          "id": "2025-12-31",
+          "short": "FY2025"
+        }
+      ],
+      "series": [
+        {
+          "id": "revenue",
+          "label": "Revenue",
+          "values": [
+            1919181000,
+            2225052000,
+            2799274000,
+            3601979000,
+            4890551000
+          ]
+        },
+        {
+          "id": "operating_profit",
+          "label": "Operating profit",
+          "values": [
+            -495098000,
+            -923784000,
+            -1259067000,
+            -1063317000,
+            -1232342000
+          ]
+        },
+        {
+          "id": "profit_owners",
+          "label": "Net income",
+          "values": [
+            -491651000,
+            -924366000,
+            -1151946000,
+            -935384000,
+            -1065057000
+          ]
+        },
+        {
+          "id": "total_assets",
+          "label": "Total assets",
+          "values": [
+            4560596000,
+            5375487000,
+            6168078000,
+            7175003000,
+            9557118000
+          ]
+        },
+        {
+          "id": "cash",
+          "label": "Cash & equivalents",
+          "values": [
+            3004300000,
+            2977474000,
+            678466000,
+            711683000,
+            1205319000
+          ]
+        },
+        {
+          "id": "equity_owners",
+          "label": "Stockholders’ equity",
+          "values": [
+            584817000,
+            306026000,
+            76290000,
+            221446000,
+            394484000
+          ]
+        }
+      ]
+    },
+    "href": "companies/RBLX.html",
+    "updated": "2026-12-11",
+    "added_at": "2026-12-11T11:47:33+00:00"
+  },
+  {
     "ticker": "2371",
     "company_en": "Kakaku.com, Inc.",
     "market": "JP",
