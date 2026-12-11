@@ -150,7 +150,8 @@
     "8015",
     "7004",
     "6988",
-    "2371"
+    "2371",
+    "7532"
   ],
   "KR": [
     "009540",
@@ -277,7 +278,8 @@
     "KLAC",
     "DASH",
     "SNOW",
-    "RBLX"
+    "RBLX",
+    "XYZ"
   ],
   "names": {
     "4503": "Astellas Pharma Inc.",
@@ -555,7 +557,9 @@
     "7004": "Hitachi Zosen Corporation",
     "6988": "Nitto Denko Corporation",
     "2371": "Kakaku.com, Inc.",
-    "RBLX": "Roblox Corporation"
+    "RBLX": "Roblox Corporation",
+    "XYZ": "Block, Inc.",
+    "7532": "Pan Pacific International Holdings Corporation"
   },
   "sec_ciks": {
     "COST": "0000909832",
@@ -628,7 +632,8 @@
     "KLAC": "0000319201",
     "DASH": "0001792789",
     "SNOW": "0001640147",
-    "RBLX": "0001315098"
+    "RBLX": "0001315098",
+    "XYZ": "0001512673"
   },
   "dart_codes": {
     "000810": "00139214",
