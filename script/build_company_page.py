@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch one EDINET annual report and build an English HTML analysis page."""
+"""Build an English HTML analysis page for a JP (EDINET), KR (Open DART), or US (SEC EDGAR) filing."""
 
 from __future__ import annotations
 
