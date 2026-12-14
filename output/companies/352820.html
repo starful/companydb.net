@@ -238,6 +238,12 @@
     .badge.challenged { color: var(--warn); border-color: #fdba74; background: #fff7ed; }
     .badge.constructive { color: var(--good); border-color: #86efac; background: #f0fdf4; }
     .badge.mixed { color: var(--muted); }
+    .recent-update-badge {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      padding: 0.15rem 0.55rem; border-radius: 999px; font-size: 0.78rem;
+      font-weight: 600; background: var(--accent-soft); color: var(--accent-deep);
+      border: 1px solid var(--accent);
+    }
     section { margin-top: 2.25rem; animation: rise 0.65s ease both; }
     section > h2 {
       font-family: "Libre Baskerville", Georgia, serif;
@@ -444,6 +450,22 @@
       display: inline-flex; align-items: center; justify-content: center;
       font-weight: 700; font-size: 1.25rem; color: #fff; background: var(--accent-deep);
     }
+    .perf-mini {
+      display: flex; gap: 0.75rem; flex-wrap: wrap; margin: 0 0 0.85rem;
+    }
+    .perf-mini-item {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem;
+      padding: 0.5rem 0.7rem; border: 1px solid var(--line); border-radius: 10px;
+      background: var(--card);
+    }
+    .perf-mini-label {
+      font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em;
+    }
+    .perf-bars { display: block; }
+    .perf-mini-value { font-weight: 700; color: var(--ink); font-size: 0.95rem; }
+    .perf-mini-delta { font-size: 0.78rem; font-weight: 600; }
+    .perf-mini-delta.up { color: var(--good); }
+    .perf-mini-delta.down { color: var(--bad); }
     @keyframes rise {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: none; }
@@ -459,16 +481,18 @@
       <a class="nav-link" href="../compare.html">Compare trends</a>
     </div>
     <div class="company-head">
-      <img class="co-logo" src="../assets/logos/352820.png" alt="" width="48" height="48" loading="lazy" decoding="async" />
+      <img class="co-logo" src="../assets/logos/352820.png" alt="HYBE Co., Ltd." width="48" height="48" loading="lazy" decoding="async" />
       <h1>HYBE Co., Ltd.</h1>
     </div>
+    <div class="perf-mini"><div class="perf-mini-item"><span class="perf-mini-label">Revenue</span><svg class="perf-bars" viewBox="0 0 76 34" width="76" height="34" role="img" aria-label="Revenue trend"><rect x="0.0" y="17.9" width="12" height="16.1" rx="2" fill="#6a9ec4"/><rect x="16.0" y="11.2" width="12" height="22.8" rx="2" fill="#6a9ec4"/><rect x="32.0" y="6.1" width="12" height="27.9" rx="2" fill="#6a9ec4"/><rect x="48.0" y="5.1" width="12" height="28.9" rx="2" fill="#6a9ec4"/><rect x="64.0" y="0.0" width="12" height="34.0" rx="2" fill="#3d4f63"/></svg><span class="perf-mini-value">₩2.6T</span><span class="perf-mini-delta up">▲ 17.5%</span></div><div class="perf-mini-item"><span class="perf-mini-label">Operating profit</span><svg class="perf-bars" viewBox="0 0 76 34" width="76" height="34" role="img" aria-label="Operating profit trend"><rect x="0.0" y="12.1" width="12" height="21.9" rx="2" fill="#6a9ec4"/><rect x="16.0" y="6.8" width="12" height="27.2" rx="2" fill="#6a9ec4"/><rect x="32.0" y="0.0" width="12" height="34.0" rx="2" fill="#6a9ec4"/><rect x="48.0" y="12.8" width="12" height="21.2" rx="2" fill="#6a9ec4"/><rect x="64.0" y="28.3" width="12" height="5.7" rx="2" fill="#3d4f63"/></svg><span class="perf-mini-value">₩49.3B</span><span class="perf-mini-delta down">▼ 73.2%</span></div></div>
     <p class="sub">Ticker 352820 · <span class="market-inline" title="Korea">🇰🇷 Korea</span> · Consolidated K-IFRS · amounts in won</p>
     <div class="meta-line">
-      <span>Business report (사업보고서) FY2024</span>
-      <span>Filing date: 2025-03-31</span>
+      <span>Business report (사업보고서) FY2025</span>
+      <span>Filing date: 2026-03-31</span>
       <span class="badge mixed">Mixed</span>
+      <span id="recent-update-badge" class="recent-update-badge" hidden title="">🆕 Recent update</span>
     </div>
-    <p class="fresh-strip">Filed 2025-03-31 · Period end 2024-12-31</p>
+    <p class="fresh-strip">Filed 2026-03-31 · Period end 2025-12-31</p>
 
     <section class="judgment" aria-label="Investor takeaway">
       <div class="judgment-top">
@@ -479,7 +503,7 @@
       <p class="why">Compare earnings and operating cash flow for earnings quality.</p>
       <p class="action-why">Mixed signals — use cash flow and the balance sheet before treating the year as clean.</p>
       <div class="snap-row">
-        <div class="snap-cell dig"><span>Action</span><strong>Dig deeper</strong></div><div class="snap-cell "><span>OP margin</span><strong>—</strong></div><div class="snap-cell "><span>Equity ratio</span><strong>—</strong></div><div class="snap-cell "><span>Last price</span><strong>KRW 148,800</strong></div><div class="snap-cell muted"><span>Trailing P/E</span><strong>—</strong></div>
+        <div class="snap-cell dig"><span>Action</span><strong>Dig deeper</strong></div><div class="snap-cell "><span>OP margin</span><strong>—</strong></div><div class="snap-cell "><span>Equity ratio</span><strong>—</strong></div><div class="snap-cell "><span>Last price</span><strong>KRW 191,100</strong></div><div class="snap-cell muted"><span>Trailing P/E</span><strong>—</strong></div>
       </div>
       <h3>Look at next</h3>
       <ol>
@@ -490,8 +514,8 @@
     <div class="period-bar">
       <label for="period-focus">Focus year</label>
       <select id="period-focus" aria-label="Select fiscal year to focus">
-        <option value="2023-12-31">FY2023 (ended Dec 31, 2023)</option>
-<option value="2024-12-31" selected>FY2024 (ended Dec 31, 2024)</option>
+        <option value="2024-12-31">FY2024 (ended Dec 31, 2024)</option>
+<option value="2025-12-31" selected>FY2025 (ended Dec 31, 2025)</option>
       </select>
     </div>
 
@@ -500,7 +524,7 @@
       <p>HYBE Co., Ltd. is a Korea-listed company with consolidated financial statements filed on DART (Open DART).</p>
       
       
-      <div class="company-links"><a class="ext-link" href="../compare.html">Compare trends</a><p class="contact-line">Tel 02-3334-0105 <span class="as-of">· As of filing date 2024-12-31</span></p></div>
+      <div class="company-links"><a class="ext-link" href="../compare.html">Compare trends</a><p class="contact-line">Tel 02-3334-0105 <span class="as-of">· As of filing date 2025-12-31</span></p></div>
     </section>
 
     <section>
@@ -513,12 +537,12 @@
           <thead>
             <tr>
               <th>Account</th>
-              <th class="col-prior-h">FY2023 (ended Dec 31, 2023)</th>
-              <th class="col-cur-h focus">FY2024 (ended Dec 31, 2024)</th>
+              <th class="col-prior-h">FY2024 (ended Dec 31, 2024)</th>
+              <th class="col-cur-h focus">FY2025 (ended Dec 31, 2025)</th>
             </tr>
           </thead>
           <tbody>
-            <tr class=""><th>Revenue</th><td class="col-prior">₩2.2T</td><td class="col-cur">₩2.3T</td></tr>
+            <tr class=""><th>Revenue</th><td class="col-prior">₩2.3T</td><td class="col-cur">₩2.6T</td></tr>
 <tr class=""><th>Cost of sales*</th><td class="col-prior">—</td><td class="col-cur">—</td></tr>
 <tr class=""><th>Gross profit</th><td class="col-prior">—</td><td class="col-cur">—</td></tr>
 <tr class="total"><th>Operating profit</th><td class="col-prior">—</td><td class="col-cur">—</td></tr>
@@ -539,19 +563,19 @@
           <thead>
             <tr>
               <th>Account</th>
-              <th class="col-prior-h">FY2023 (ended Dec 31, 2023)</th>
-              <th class="col-cur-h focus">FY2024 (ended Dec 31, 2024)</th>
+              <th class="col-prior-h">FY2024 (ended Dec 31, 2024)</th>
+              <th class="col-cur-h focus">FY2025 (ended Dec 31, 2025)</th>
             </tr>
           </thead>
           <tbody>
-            <tr class=""><th>Cash &amp; equivalents</th><td class="col-prior">₩357.9B</td><td class="col-cur">₩412.0B</td></tr>
-<tr class=""><th>Current assets</th><td class="col-prior">₩1.9T</td><td class="col-cur">₩1.8T</td></tr>
-<tr class=""><th>Non-current assets</th><td class="col-prior">₩3.5T</td><td class="col-cur">₩3.7T</td></tr>
-<tr class="total"><th>Total assets</th><td class="col-prior">₩5.3T</td><td class="col-cur">₩5.5T</td></tr>
-<tr class=""><th>Current liabilities</th><td class="col-prior">₩1.8T</td><td class="col-cur">₩830.9B</td></tr>
-<tr class=""><th>Short-term borrowings</th><td class="col-prior">₩100.0B</td><td class="col-cur">₩0</td></tr>
-<tr class=""><th>Non-current liabilities*</th><td class="col-prior">₩463.6B</td><td class="col-cur">₩1.1T</td></tr>
-<tr class="total"><th>Total liabilities</th><td class="col-prior">₩2.2T</td><td class="col-cur">₩2.0T</td></tr>
+            <tr class=""><th>Cash &amp; equivalents</th><td class="col-prior">₩412.0B</td><td class="col-cur">₩534.9B</td></tr>
+<tr class=""><th>Current assets</th><td class="col-prior">₩1.8T</td><td class="col-cur">₩2.4T</td></tr>
+<tr class=""><th>Non-current assets</th><td class="col-prior">₩3.7T</td><td class="col-cur">₩3.1T</td></tr>
+<tr class="total"><th>Total assets</th><td class="col-prior">₩5.5T</td><td class="col-cur">₩5.5T</td></tr>
+<tr class=""><th>Current liabilities</th><td class="col-prior">₩830.9B</td><td class="col-cur">₩734.4B</td></tr>
+<tr class=""><th>Short-term borrowings</th><td class="col-prior">₩0</td><td class="col-cur">₩0</td></tr>
+<tr class=""><th>Non-current liabilities*</th><td class="col-prior">₩1.1T</td><td class="col-cur">₩1.2T</td></tr>
+<tr class="total"><th>Total liabilities</th><td class="col-prior">₩2.0T</td><td class="col-cur">₩1.9T</td></tr>
 <tr class=""><th>Owners’ equity</th><td class="col-prior">—</td><td class="col-cur">—</td></tr>
 <tr class="total"><th>Total equity</th><td class="col-prior">—</td><td class="col-cur">—</td></tr>
           </tbody>
@@ -565,16 +589,16 @@
           <thead>
             <tr>
               <th>Account</th>
-              <th class="col-prior-h">FY2023 (ended Dec 31, 2023)</th>
-              <th class="col-cur-h focus">FY2024 (ended Dec 31, 2024)</th>
+              <th class="col-prior-h">FY2024 (ended Dec 31, 2024)</th>
+              <th class="col-cur-h focus">FY2025 (ended Dec 31, 2025)</th>
             </tr>
           </thead>
           <tbody>
-            <tr class="total"><th>Operating cash flow</th><td class="col-prior">₩310.6B</td><td class="col-cur">₩151.6B</td></tr>
-<tr class=""><th>Investing cash flow</th><td class="col-prior neg">-₩470.8B</td><td class="col-cur neg">-₩10.4B</td></tr>
-<tr class=""><th>Financing cash flow</th><td class="col-prior neg">-₩11.1B</td><td class="col-cur neg">-₩118.0B</td></tr>
+            <tr class="total"><th>Operating cash flow</th><td class="col-prior">₩151.6B</td><td class="col-cur">₩107.5B</td></tr>
+<tr class=""><th>Investing cash flow</th><td class="col-prior neg">-₩10.4B</td><td class="col-cur neg">-₩169.0B</td></tr>
+<tr class=""><th>Financing cash flow</th><td class="col-prior neg">-₩118.0B</td><td class="col-cur">₩187.4B</td></tr>
 <tr class=""><th>Net change in cash</th><td class="col-prior">—</td><td class="col-cur">—</td></tr>
-<tr class="total"><th>Cash at end of period</th><td class="col-prior">₩357.9B</td><td class="col-cur">₩412.0B</td></tr>
+<tr class="total"><th>Cash at end of period</th><td class="col-prior">₩412.0B</td><td class="col-cur">₩534.9B</td></tr>
           </tbody>
         </table>
       </div>
@@ -590,11 +614,11 @@
             <tr>
               <th>Metric</th>
               <th>Trend</th>
-              <th>FY2020</th><th>FY2021</th><th>FY2022</th><th>FY2023</th><th>FY2024</th>
+              <th>FY2021</th><th>FY2022</th><th>FY2023</th><th>FY2024</th><th>FY2025</th>
             </tr>
           </thead>
           <tbody>
-            <tr><th>Revenue</th><td class="spark-cell"><svg class="spark" viewBox="0 0 72 22" width="72" height="22" aria-hidden="true"><polyline fill="none" stroke="#6a9ec4" stroke-width="1.8" points="2.0,20.0 19.0,14.3 36.0,7.9 53.0,3.0 70.0,2.0"/></svg></td><td class="">₩796.3B</td><td class="">₩1.3T</td><td class="">₩1.8T</td><td class="">₩2.2T</td><td class="">₩2.3T</td></tr><tr><th>Operating profit</th><td class="spark-cell"><svg class="spark" viewBox="0 0 72 22" width="72" height="22" aria-hidden="true"><polyline fill="none" stroke="#6a9ec4" stroke-width="1.8" points="2.0,20.0 19.0,14.6 36.0,9.0 53.0,2.0 70.0,15.4"/></svg></td><td class="">₩145.5B</td><td class="">₩190.2B</td><td class="">₩236.9B</td><td class="">₩295.6B</td><td class="">₩184.0B</td></tr><tr><th>Profit to owners</th><td class="spark-cell"><svg class="spark" viewBox="0 0 72 22" width="72" height="22" aria-hidden="true"><polyline fill="none" stroke="#9f1239" stroke-width="1.8" points="2.0,11.3 19.0,6.5 36.0,15.0 53.0,2.0 70.0,20.0"/></svg></td><td class="">₩87.1B</td><td class="">₩136.8B</td><td class="">₩48.0B</td><td class="">₩183.4B</td><td class=" neg">-₩3.4B</td></tr><tr><th>Total assets</th><td class="spark-cell"><svg class="spark" viewBox="0 0 72 22" width="72" height="22" aria-hidden="true"><polyline fill="none" stroke="#6a9ec4" stroke-width="1.8" points="2.0,20.0 19.0,5.8 36.0,5.1 53.0,2.7 70.0,2.0"/></svg></td><td class="">₩1.9T</td><td class="">₩4.7T</td><td class="">₩4.9T</td><td class="">₩5.3T</td><td class="">₩5.5T</td></tr><tr><th>Cash &amp; equivalents</th><td class="spark-cell"><svg class="spark" viewBox="0 0 72 22" width="72" height="22" aria-hidden="true"><polyline fill="none" stroke="#6a9ec4" stroke-width="1.8" points="2.0,18.7 19.0,2.0 36.0,10.2 53.0,20.0 70.0,17.0"/></svg></td><td class="">₩380.2B</td><td class="">₩677.7B</td><td class="">₩531.6B</td><td class="">₩357.9B</td><td class="">₩412.0B</td></tr><tr><th>Owners’ equity</th><td class="spark-cell"><svg class="spark" viewBox="0 0 72 22" width="72" height="22" aria-hidden="true"><polyline fill="none" stroke="#6a9ec4" stroke-width="1.8" points="2.0,20.0 19.0,4.1 36.0,3.7 53.0,2.0"/></svg></td><td class="">₩1.2T</td><td class="">₩2.9T</td><td class="">₩2.9T</td><td class="">₩3.1T</td><td class="">—</td></tr>
+            <tr><th>Revenue</th><td class="spark-cell"><svg class="spark" viewBox="0 0 72 22" width="72" height="22" aria-hidden="true"><polyline fill="none" stroke="#6a9ec4" stroke-width="1.8" points="2.0,20.0 19.0,13.3 36.0,8.1 53.0,7.1 70.0,2.0"/></svg></td><td class="">₩1.3T</td><td class="">₩1.8T</td><td class="">₩2.2T</td><td class="">₩2.3T</td><td class="">₩2.6T</td></tr><tr><th>Operating profit</th><td class="spark-cell"><svg class="spark" viewBox="0 0 72 22" width="72" height="22" aria-hidden="true"><polyline fill="none" stroke="#6a9ec4" stroke-width="1.8" points="2.0,9.7 19.0,6.3 36.0,2.0 53.0,10.2 70.0,20.0"/></svg></td><td class="">₩190.2B</td><td class="">₩236.9B</td><td class="">₩295.6B</td><td class="">₩184.0B</td><td class="">₩49.3B</td></tr><tr><th>Profit to owners</th><td class="spark-cell"><svg class="spark" viewBox="0 0 72 22" width="72" height="22" aria-hidden="true"><polyline fill="none" stroke="#9f1239" stroke-width="1.8" points="2.0,3.9 19.0,7.6 36.0,2.0 53.0,9.7 70.0,20.0"/></svg></td><td class="">₩136.8B</td><td class="">₩48.0B</td><td class="">₩183.4B</td><td class=" neg">-₩3.4B</td><td class=" neg">-₩254.4B</td></tr><tr><th>Total assets</th><td class="spark-cell"><svg class="spark" viewBox="0 0 72 22" width="72" height="22" aria-hidden="true"><polyline fill="none" stroke="#6a9ec4" stroke-width="1.8" points="2.0,20.0 19.0,16.6 36.0,5.3 53.0,2.1 70.0,2.0"/></svg></td><td class="">₩4.7T</td><td class="">₩4.9T</td><td class="">₩5.3T</td><td class="">₩5.5T</td><td class="">₩5.5T</td></tr><tr><th>Cash &amp; equivalents</th><td class="spark-cell"><svg class="spark" viewBox="0 0 72 22" width="72" height="22" aria-hidden="true"><polyline fill="none" stroke="#6a9ec4" stroke-width="1.8" points="2.0,2.0 19.0,10.2 36.0,20.0 53.0,17.0 70.0,10.0"/></svg></td><td class="">₩677.7B</td><td class="">₩531.6B</td><td class="">₩357.9B</td><td class="">₩412.0B</td><td class="">₩534.9B</td></tr><tr><th>Owners’ equity</th><td class="spark-cell"><svg class="spark" viewBox="0 0 72 22" width="72" height="22" aria-hidden="true"><polyline fill="none" stroke="#6a9ec4" stroke-width="1.8" points="2.0,20.0 19.0,16.6 36.0,2.0"/></svg></td><td class="">₩2.9T</td><td class="">₩2.9T</td><td class="">₩3.1T</td><td class="">—</td><td class="">—</td></tr>
           </tbody>
         </table>
       </div>
@@ -614,11 +638,11 @@
           <span class="badge mixed">Mixed</span>
         </div>
         <p class="lead">The numbers send mixed signals — dig into cash flow and leverage before drawing a conclusion.</p>
-        <p>On the income statement, revenue moved from ₩2.2T to ₩2.3T (▲ +3.6%). Operating profit went from — to — (—).</p>
-<p>Operating cash flow was ₩151.6B (prior ₩310.6B), with cash on the balance sheet at ₩412.0B versus ₩357.9B.</p>
+        <p>On the income statement, revenue moved from ₩2.3T to ₩2.6T (▲ +17.5%). Operating profit went from — to — (—).</p>
+<p>Operating cash flow was ₩107.5B (prior ₩151.6B), with cash on the balance sheet at ₩534.9B versus ₩412.0B.</p>
         <div class="checks">
           <article class="check"><h3>Earnings quality</h3><p>Compare earnings and operating cash flow for earnings quality.</p></article>
-<article class="check"><h3>Liquidity & leverage</h3><p>Short-term borrowings moved from ₩100.0B to ₩0.</p></article>
+<article class="check"><h3>Liquidity & leverage</h3><p>Short-term borrowings moved from ₩0 to ₩0.</p></article>
 <article class="check"><h3>Capital buffer</h3><p>Capital structure: see equity vs assets on the balance sheet.</p></article>
         </div>
       </div>
@@ -695,13 +719,33 @@
     })();
     </script>
 
+    
+    <script>
+    (function () {
+      const ticker = "352820";
+      const badge = document.getElementById("recent-update-badge");
+      if (!badge) return;
+      fetch("/api/recent-updates/" + encodeURIComponent(ticker))
+        .then((res) => res.json())
+        .then((data) => {
+          if (data && data.has_update) {
+            badge.title = data.diff_summary || "";
+            badge.hidden = false;
+          }
+        })
+        .catch(() => {
+          /* offline / file:// — stay hidden */
+        });
+    })();
+    </script>
+
 
     <div class="source">
-      Source: DART <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250321001187">20250321001187</a>
-      ((주)하이브), period end 2024-12-31.
+      Source: DART <a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260320000802">20260320000802</a>
+      ((주)하이브), period end 2025-12-31.
     </div>
   </div>
-  <script type="application/json" id="period-years">[{"id": "2023-12-31", "label": "FY2023 (ended Dec 31, 2023)", "key": "prior"}, {"id": "2024-12-31", "label": "FY2024 (ended Dec 31, 2024)", "key": "cur"}]</script>
+  <script type="application/json" id="period-years">[{"id": "2024-12-31", "label": "FY2024 (ended Dec 31, 2024)", "key": "prior"}, {"id": "2025-12-31", "label": "FY2025 (ended Dec 31, 2025)", "key": "cur"}]</script>
   <script>
   (function () {
     const years = JSON.parse(document.getElementById("period-years").textContent || "[]");
