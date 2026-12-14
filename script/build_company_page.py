@@ -211,16 +211,22 @@ COMPANY_EN = {
 }
 
 
+def _read_json(path: Path, default):
+    """Parse path as JSON; return default if the file is missing or unparseable."""
+    if not path.is_file():
+        return default
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return default
+
+
 def load_universe_extra() -> dict:
     """Editable Hub queue: extra JP/KR/US tickers + optional names/CIKs/DART codes."""
-    if not UNIVERSE_EXTRA_PATH.is_file():
-        return {"JP": [], "KR": [], "US": [], "names": {}, "sec_ciks": {}, "dart_codes": {}}
-    try:
-        data = json.loads(UNIVERSE_EXTRA_PATH.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return {"JP": [], "KR": [], "US": [], "names": {}, "sec_ciks": {}, "dart_codes": {}}
+    empty = {"JP": [], "KR": [], "US": [], "names": {}, "sec_ciks": {}, "dart_codes": {}}
+    data = _read_json(UNIVERSE_EXTRA_PATH, empty)
     if not isinstance(data, dict):
-        return {"JP": [], "KR": [], "US": [], "names": {}, "sec_ciks": {}, "dart_codes": {}}
+        return empty
     out = {
         "JP": [str(x).strip() for x in (data.get("JP") or []) if str(x).strip()],
         "KR": [str(x).strip().zfill(6) for x in (data.get("KR") or []) if str(x).strip()],
@@ -483,6 +489,9 @@ def resolve_sec_cik(ticker: str, *, fetch_if_missing: bool = True) -> str | None
         return None
 
 _ACTIVE_CURRENCY = "JPY"
+
+# market code -> ISO currency, used wherever an analysis dict doesn't already carry one.
+MARKET_CURRENCY = {"JP": "JPY", "KR": "KRW", "US": "USD"}
 
 # Logo-aligned palette (charcoal + soft sky blue — not green).
 # Source: companydb_logo.png (#303030, #90c0e0)
@@ -1007,7 +1016,7 @@ def fetch_market_quote(market: str | None, ticker: str) -> dict | None:
             "currency": meta.get("currency"),
             "previous_close": meta.get("previousClose"),
             "exchange": meta.get("exchangeName"),
-            "as_of": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+            "as_of": _today_utc_str(),
             "source": "Yahoo Finance (delayed)",
         }
     except Exception:
@@ -1049,9 +1058,7 @@ def enrich_judgment(analysis: dict, *, fetch_quote: bool = True) -> dict:
     headline = analysis.get("headline") or ""
     market = analysis.get("market") or "JP"
     meta = analysis.get("meta") or {}
-    currency = analysis.get("currency") or (
-        {"JP": "JPY", "KR": "KRW", "US": "USD"}.get(market, "JPY")
-    )
+    currency = analysis.get("currency") or MARKET_CURRENCY.get(market, "JPY")
 
     rev = _first_stmt(stmts, [("revenue",), ("net sales",), ("sales",)])
     op = _first_stmt(stmts, [("operating profit",), ("operating income",)])
@@ -1180,7 +1187,7 @@ def enrich_judgment(analysis: dict, *, fetch_quote: bool = True) -> dict:
         else:
             price_label = f"{ccy} {p:,.2f}"
 
-    built = analysis.get("as_of") or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    built = analysis.get("as_of") or _today_utc_str()
 
     analysis["judgment"] = {
         "action": action,
@@ -2579,7 +2586,7 @@ def build_analysis_from_dart(
         "currency": "KRW",
         "verdict": verdict,
         "headline": headline,
-        "as_of": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+        "as_of": _today_utc_str(),
         "about": {
             "summary": about,
             "products": products,
@@ -3022,7 +3029,7 @@ def build_analysis(
         "market": "JP",
         "verdict": verdict,
         "headline": headline,
-        "as_of": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+        "as_of": _today_utc_str(),
         "about": {
             "summary": profile.get("about_en")
             or f"{company_en} is a Japanese listed company with EDINET financial filings.",
@@ -4188,13 +4195,9 @@ def _write_facts_json(
 def catalog_tickers() -> set[str]:
     """Tickers that already have a page or catalog entry."""
     out: set[str] = set()
-    if CATALOG_PATH.exists():
-        try:
-            for c in json.loads(CATALOG_PATH.read_text(encoding="utf-8")):
-                if c.get("ticker"):
-                    out.add(str(c["ticker"]))
-        except json.JSONDecodeError:
-            pass
+    for c in _read_json(CATALOG_PATH, []):
+        if c.get("ticker"):
+            out.add(str(c["ticker"]))
     if OUT_DIR.exists():
         for p in OUT_DIR.glob("*.html"):
             out.add(p.stem)
@@ -4203,6 +4206,10 @@ def catalog_tickers() -> set[str]:
 
 def _now_iso_utc() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+
+
+def _today_utc_str() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
 
 def _page_mtime_iso(ticker: str) -> str | None:
@@ -4285,9 +4292,7 @@ def upsert_catalog(analysis: dict) -> list[dict]:
         "company_en": analysis["company_en"],
         "market": analysis.get("market") or "JP",
         "currency": analysis.get("currency")
-        or {"JP": "JPY", "KR": "KRW", "US": "USD"}.get(
-            (analysis.get("market") or "JP").upper(), "JPY"
-        ),
+        or MARKET_CURRENCY.get((analysis.get("market") or "JP").upper(), "JPY"),
         "verdict": analysis.get("verdict"),
         "headline": analysis.get("headline"),
         "action": judgment.get("action"),
@@ -4315,14 +4320,9 @@ def upsert_catalog(analysis: dict) -> list[dict]:
         "updated": analysis.get("as_of"),
     }
     with _CATALOG_LOCK:
-        catalog: list[dict] = []
-        if CATALOG_PATH.exists():
-            try:
-                catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
-                if not isinstance(catalog, list):
-                    catalog = []
-            except json.JSONDecodeError:
-                catalog = []
+        catalog = _read_json(CATALOG_PATH, [])
+        if not isinstance(catalog, list):
+            catalog = []
         prev = next((c for c in catalog if c.get("ticker") == entry["ticker"]), None)
         if prev and prev.get("added_at"):
             entry["added_at"] = prev["added_at"]
@@ -5134,9 +5134,7 @@ def render_compare(catalog: list[dict]) -> str:
                 "company_en": c.get("company_en"),
                 "market": c.get("market") or "JP",
                 "currency": c.get("currency")
-                or {"JP": "JPY", "KR": "KRW", "US": "USD"}.get(
-                    (c.get("market") or "JP").upper(), "JPY"
-                ),
+                or MARKET_CURRENCY.get((c.get("market") or "JP").upper(), "JPY"),
                 "verdict": c.get("verdict"),
                 "action": c.get("action"),
                 "href": c.get("href"),
@@ -5936,13 +5934,7 @@ def write_sitemap(catalog: list[dict] | None = None) -> Path:
     from urllib.parse import quote
 
     if catalog is None:
-        if CATALOG_PATH.exists():
-            try:
-                catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
-            except json.JSONDecodeError:
-                catalog = []
-        else:
-            catalog = []
+        catalog = _read_json(CATALOG_PATH, [])
     if not isinstance(catalog, list):
         catalog = []
 
@@ -6462,7 +6454,7 @@ def build_analysis_from_sec(facts: dict, submissions: dict, ticker: str) -> dict
         "currency": "USD",
         "verdict": verdict,
         "headline": headline,
-        "as_of": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+        "as_of": _today_utc_str(),
         "about": {
             "summary": about,
             "products": products,
@@ -6604,16 +6596,13 @@ def resolve_dart_corp_code(stock_code: str) -> str | None:
     if extra_hit:
         return str(extra_hit)
     cache = ROOT / "data" / "dart_corp_codes.json"
-    if cache.exists():
-        try:
-            data = json.loads(cache.read_text(encoding="utf-8"))
-            hit = data.get(code)
-            if isinstance(hit, dict) and hit.get("corp_code"):
-                return str(hit["corp_code"])
-            if isinstance(hit, str):
-                return hit
-        except json.JSONDecodeError:
-            pass
+    data = _read_json(cache, {})
+    if isinstance(data, dict):
+        hit = data.get(code)
+        if isinstance(hit, dict) and hit.get("corp_code"):
+            return str(hit["corp_code"])
+        if isinstance(hit, str):
+            return hit
     return None
 
 
