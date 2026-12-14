@@ -14,6 +14,7 @@
 </script>
   <title>NSK Ltd. (6471) — CompanyDB</title>
   <meta name="description" content="Financial statements and plain-English analysis for NSK Ltd.." />
+  <link rel="canonical" href="https://companydb.net/companies/6471.html" />
   <link rel="icon" href="../assets/favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -237,6 +238,12 @@
     .badge.challenged { color: var(--warn); border-color: #fdba74; background: #fff7ed; }
     .badge.constructive { color: var(--good); border-color: #86efac; background: #f0fdf4; }
     .badge.mixed { color: var(--muted); }
+    .recent-update-badge {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      padding: 0.15rem 0.55rem; border-radius: 999px; font-size: 0.78rem;
+      font-weight: 600; background: var(--accent-soft); color: var(--accent-deep);
+      border: 1px solid var(--accent);
+    }
     section { margin-top: 2.25rem; animation: rise 0.65s ease both; }
     section > h2 {
       font-family: "Libre Baskerville", Georgia, serif;
@@ -443,6 +450,22 @@
       display: inline-flex; align-items: center; justify-content: center;
       font-weight: 700; font-size: 1.25rem; color: #fff; background: var(--accent-deep);
     }
+    .perf-mini {
+      display: flex; gap: 0.75rem; flex-wrap: wrap; margin: 0 0 0.85rem;
+    }
+    .perf-mini-item {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem;
+      padding: 0.5rem 0.7rem; border: 1px solid var(--line); border-radius: 10px;
+      background: var(--card);
+    }
+    .perf-mini-label {
+      font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em;
+    }
+    .perf-bars { display: block; }
+    .perf-mini-value { font-weight: 700; color: var(--ink); font-size: 0.95rem; }
+    .perf-mini-delta { font-size: 0.78rem; font-weight: 600; }
+    .perf-mini-delta.up { color: var(--good); }
+    .perf-mini-delta.down { color: var(--bad); }
     @keyframes rise {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: none; }
@@ -458,14 +481,16 @@
       <a class="nav-link" href="../compare.html">Compare trends</a>
     </div>
     <div class="company-head">
-      <img class="co-logo" src="../assets/logos/6471.png" alt="" width="48" height="48" loading="lazy" decoding="async" />
+      <img class="co-logo" src="../assets/logos/6471.png" alt="NSK Ltd." width="48" height="48" loading="lazy" decoding="async" />
       <h1>NSK Ltd.</h1>
     </div>
+    <div class="perf-mini"><div class="perf-mini-item"><span class="perf-mini-label">Revenue</span><svg class="perf-bars" viewBox="0 0 76 34" width="76" height="34" role="img" aria-label="Revenue trend"><rect x="0.0" y="1.7" width="12" height="32.3" rx="2" fill="#6a9ec4"/><rect x="16.0" y="5.0" width="12" height="29.0" rx="2" fill="#6a9ec4"/><rect x="32.0" y="4.6" width="12" height="29.4" rx="2" fill="#6a9ec4"/><rect x="48.0" y="4.3" width="12" height="29.7" rx="2" fill="#6a9ec4"/><rect x="64.0" y="0.0" width="12" height="34.0" rx="2" fill="#3d4f63"/></svg><span class="perf-mini-value">¥911.6B</span><span class="perf-mini-delta up">▲ 14.4%</span></div><div class="perf-mini-item"><span class="perf-mini-label">Operating profit</span><svg class="perf-bars" viewBox="0 0 76 34" width="76" height="34" role="img" aria-label="Operating profit trend"><rect x="48.0" y="9.1" width="12" height="24.9" rx="2" fill="#6a9ec4"/><rect x="64.0" y="0.0" width="12" height="34.0" rx="2" fill="#3d4f63"/></svg><span class="perf-mini-value">¥38.8B</span><span class="perf-mini-delta up">▲ 36.4%</span></div></div>
     <p class="sub">Ticker 6471 · <span class="market-inline" title="Japan">🇯🇵 Japan</span> · Consolidated IFRS · amounts in yen</p>
     <div class="meta-line">
       <span>有価証券報告書－第165期(2025/04/01－2026/03/31)</span>
       <span>Filing date: 2026-06-22</span>
       <span class="badge constructive">Constructive</span>
+      <span id="recent-update-badge" class="recent-update-badge" hidden title="">🆕 Recent update</span>
     </div>
     <p class="fresh-strip">Filed 2026-06-22 · Period end 2026-03-31</p>
 
@@ -478,7 +503,7 @@
       <p class="why">operating margin is 4.3%; equity ratio is 54.2%.</p>
       <p class="action-why">Sales and operating profit moved together — keep watching margins and whether the trend persists next period.</p>
       <div class="snap-row">
-        <div class="snap-cell track"><span>Action</span><strong>Worth tracking</strong></div><div class="snap-cell "><span>OP margin</span><strong>4.3%</strong></div><div class="snap-cell "><span>Equity ratio</span><strong>54.2%</strong></div><div class="snap-cell muted"><span>Last price</span><strong>—</strong></div><div class="snap-cell muted"><span>Trailing P/E</span><strong>—</strong></div>
+        <div class="snap-cell track"><span>Action</span><strong>Worth tracking</strong></div><div class="snap-cell "><span>OP margin</span><strong>4.3%</strong></div><div class="snap-cell "><span>Equity ratio</span><strong>54.2%</strong></div><div class="snap-cell "><span>Last price</span><strong>JPY 1,006</strong></div><div class="snap-cell "><span>Trailing P/E</span><strong>21.5×</strong></div>
       </div>
       <h3>Look at next</h3>
       <ol>
@@ -692,6 +717,26 @@
       btnLike.addEventListener("click", () => toggleReaction("like"));
       btnDislike.addEventListener("click", () => toggleReaction("dislike"));
       loadCounts();
+    })();
+    </script>
+
+    
+    <script>
+    (function () {
+      const ticker = "6471";
+      const badge = document.getElementById("recent-update-badge");
+      if (!badge) return;
+      fetch("/api/recent-updates/" + encodeURIComponent(ticker))
+        .then((res) => res.json())
+        .then((data) => {
+          if (data && data.has_update) {
+            badge.title = data.diff_summary || "";
+            badge.hidden = false;
+          }
+        })
+        .catch(() => {
+          /* offline / file:// — stay hidden */
+        });
     })();
     </script>
 
