@@ -33567,8 +33567,8 @@
     "reported_op": null,
     "op_margin": null,
     "equity_ratio": 0.5956079058870591,
-    "price_label": null,
-    "trailing_pe": null,
+    "price_label": "JPY 3,769",
+    "trailing_pe": 14.790252325079464,
     "ir_en_url": null,
     "contacts": {
       "phone": null,
@@ -33669,7 +33669,7 @@
       ]
     },
     "href": "companies/6702.html",
-    "updated": "2026-10-09",
+    "updated": "2026-12-14",
     "added_at": "2026-10-09T01:42:46+00:00"
   },
   {
