@@ -69,9 +69,7 @@ def create_app() -> Flask:
     def healthz():
         return {"ok": True, "service": "companydb"}
 
-
     # Anonymous visit log for Starful HQ「이용자 보기」
-    from pathlib import Path as _VisitPath
     try:
         from visitkit.flask_api import register_visitlog as _register_visitlog
     except ImportError:
