@@ -10,11 +10,9 @@ from __future__ import annotations
 
 import requests
 
+from script.build_company_page import SEC_HEADERS
+
 EDGAR_FULLTEXT_SEARCH_URL = "https://efts.sec.gov/LATEST/search-index"
-SEC_HEADERS = {
-    "User-Agent": "CompanyDB/0.1 companydb@local.dev",
-    "Accept-Encoding": "gzip, deflate",
-}
 
 
 def fetch_latest_edgar_filing(ticker: str, cik: str | None = None) -> dict | None:
