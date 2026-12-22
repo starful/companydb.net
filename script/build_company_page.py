@@ -4088,7 +4088,7 @@ def render_html(analysis: dict, *, fetch_quote: bool = True) -> str:
       {company_links_html}
     </section>
 
-    <section>
+    <section id="financial-statements">
       <h2>Financial statements</h2>
       {stmt_table("Income statement", stmts["income"])}
       {stmt_table("Balance sheet", stmts["balance"])}
@@ -5272,6 +5272,18 @@ def render_compare(catalog: list[dict]) -> str:
     }}
     .chip button:hover {{ background: rgba(106, 158, 196, 0.14); }}
     .chips-empty {{ color: var(--muted); font-size: 0.88rem; }}
+    .recent-badge {{
+      display: inline-flex; align-items: center;
+      margin-left: 0.4rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+      background: #fdf0d5;
+      color: var(--accent-deep);
+      font-size: 0.72rem; font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }}
+    .recent-badge:hover {{ background: #fbe3b5; }}
     .hint {{ font-size: 0.8rem; color: var(--muted); margin: 0.65rem 0 0; }}
     .controls {{
       display: flex; flex-wrap: wrap; gap: 0.85rem 1.25rem; align-items: end;
@@ -5383,6 +5395,30 @@ def render_compare(catalog: list[dict]) -> str:
 
     let selected = companies.slice(0, Math.min(2, companies.length)).map(c => c.ticker);
     let activeIdx = 0;
+    let recentUpdates = {{}};
+
+    fetch("/api/recent-updates")
+      .then((res) => res.json())
+      .then((data) => {{
+        recentUpdates = data || {{}};
+        renderChips();
+        draw();
+      }})
+      .catch(() => {{
+        /* offline / file:// — badges just stay hidden */
+      }});
+
+    function recentUpdateBadge(ticker, href) {{
+      const info = recentUpdates[ticker];
+      if (!info || !info.has_update) return null;
+      const d = (info.latest && info.latest.filing_date) || "";
+      const a = document.createElement("a");
+      a.className = "recent-badge";
+      a.href = (href || "#") + "#financial-statements";
+      a.textContent = "최근 업데이트: " + d;
+      a.title = info.diff_summary || "";
+      return a;
+    }}
 
     const metricIds = [];
     const metricLabels = {{}};
@@ -5449,6 +5485,8 @@ def render_compare(catalog: list[dict]) -> str:
         chip.style.borderColor = COLORS[i % COLORS.length];
         chip.innerHTML =
           `<span>${{c.company_en}} <span style="color:var(--muted);font-weight:400">${{c.ticker}}</span></span>`;
+        const badge = recentUpdateBadge(c.ticker, c.href);
+        if (badge) chip.appendChild(badge);
         const btn = document.createElement("button");
         btn.type = "button";
         btn.setAttribute("aria-label", "Remove " + c.ticker);
@@ -5683,6 +5721,8 @@ def render_compare(catalog: list[dict]) -> str:
         sw.style.background = color;
         item.appendChild(sw);
         item.appendChild(a);
+        const badge = recentUpdateBadge(line.ticker, line.href);
+        if (badge) item.appendChild(badge);
         legend.appendChild(item);
       }});
     }}
