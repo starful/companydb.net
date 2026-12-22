@@ -1,5 +1,117 @@
 [
   {
+    "ticker": "CSX",
+    "company_en": "CSX CORPORATION",
+    "market": "US",
+    "currency": "USD",
+    "verdict": "Mixed",
+    "headline": "The numbers send mixed signals — dig into cash flow and leverage before drawing a conclusion.",
+    "action": "Dig deeper",
+    "takeaway_what": "The numbers send mixed signals — dig into cash flow and leverage before drawing a conclusion.",
+    "period_end": "2025-12-31",
+    "filing_date": "2026-02-12",
+    "doc_id": "0000277948-26-000006",
+    "impairment_total": null,
+    "has_notes": false,
+    "adjusted_op": null,
+    "reported_op": null,
+    "op_margin": 0.3208203235878513,
+    "equity_ratio": null,
+    "price_label": "USD 48.46",
+    "trailing_pe": null,
+    "ir_en_url": null,
+    "contacts": {
+      "phone": "9043593200",
+      "email": null,
+      "as_of": "2026-02-12",
+      "source": "SEC EDGAR submissions"
+    },
+    "trends": {
+      "years": [
+        {
+          "id": "2021-12-31",
+          "short": "FY2021"
+        },
+        {
+          "id": "2022-12-31",
+          "short": "FY2022"
+        },
+        {
+          "id": "2023-12-31",
+          "short": "FY2023"
+        },
+        {
+          "id": "2024-12-31",
+          "short": "FY2024"
+        },
+        {
+          "id": "2025-12-31",
+          "short": "FY2025"
+        }
+      ],
+      "series": [
+        {
+          "id": "revenue",
+          "label": "Revenue",
+          "values": [
+            12522000000,
+            14853000000,
+            14657000000,
+            14540000000,
+            14092000000
+          ]
+        },
+        {
+          "id": "operating_profit",
+          "label": "Operating profit",
+          "values": [
+            5594000000,
+            5954000000,
+            5499000000,
+            5245000000,
+            4521000000
+          ]
+        },
+        {
+          "id": "profit_owners",
+          "label": "Net income",
+          "values": [
+            3781000000,
+            4114000000,
+            3668000000,
+            3470000000,
+            2889000000
+          ]
+        },
+        {
+          "id": "total_assets",
+          "label": "Total assets",
+          "values": [
+            40531000000,
+            41912000000,
+            42212000000,
+            42764000000,
+            43682000000
+          ]
+        },
+        {
+          "id": "cash",
+          "label": "Cash & equivalents",
+          "values": [
+            2239000000,
+            1958000000,
+            null,
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    "href": "companies/CSX.html",
+    "updated": "2026-12-22",
+    "added_at": "2026-12-22T23:55:50+00:00"
+  },
+  {
     "ticker": "XYZ",
     "company_en": "Block, Inc.",
     "market": "US",
